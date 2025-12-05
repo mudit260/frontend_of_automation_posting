@@ -33,23 +33,23 @@ export function Sidebar() {
         {navItems.map((item) => {
           const isActive = location === item.href;
           return (
-            <Link key={item.href} href={item.href}>
-              <a 
+            <Link 
+              key={item.href} 
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all",
+                isActive 
+                  ? "bg-primary/10 text-primary shadow-sm" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              )}
+            >
+              <item.icon 
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-all",
-                  isActive 
-                    ? "bg-primary/10 text-primary shadow-sm" 
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                )}
-              >
-                <item.icon 
-                  className={cn(
-                    "w-4 h-4",
-                    isActive ? "text-primary" : item.color || "text-muted-foreground"
-                  )} 
-                />
-                {item.label}
-              </a>
+                  "w-4 h-4",
+                  isActive ? "text-primary" : item.color || "text-muted-foreground"
+                )} 
+              />
+              {item.label}
             </Link>
           );
         })}

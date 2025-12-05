@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { createApiClient } from "@/lib/api";
 import { useLogger } from "@/lib/logger";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Copy, Image as ImageIcon, Video, Facebook } from "lucide-react";
+import { Loader2, Copy, Image as ImageIcon, Video, Facebook, Check } from "lucide-react";
 
 const postTextSchema = z.object({
   minimal_input: z.string().min(1, "Input text is required"),
@@ -42,6 +42,9 @@ export default function FacebookPage() {
     resolver: zodResolver(postMediaSchema),
     defaultValues: { minimal_input: "" },
   });
+
+  const fileImage = formImage.watch("file");
+  const fileVideo = formVideo.watch("file");
 
   const handlePost = async (endpoint: string, formData: FormData, type: string) => {
     setIsLoading(true);
@@ -163,10 +166,18 @@ export default function FacebookPage() {
                         <FormControl>
                            <div className="flex items-center justify-center w-full">
                               <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                  <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
-                                  <p className="text-sm text-muted-foreground">Click to upload</p>
-                                </div>
+                                {fileImage && fileImage.length > 0 ? (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                    <Check className="w-8 h-8 mb-2 text-green-500" />
+                                    <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileImage[0].name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                                  </div>
+                                ) : (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
+                                    <p className="text-sm text-muted-foreground">Click to upload</p>
+                                  </div>
+                                )}
                                 <input 
                                   type="file" 
                                   className="hidden" 
@@ -221,10 +232,18 @@ export default function FacebookPage() {
                         <FormControl>
                           <div className="flex items-center justify-center w-full">
                               <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                  <Video className="w-8 h-8 mb-2 text-muted-foreground" />
-                                  <p className="text-sm text-muted-foreground">Click to upload</p>
-                                </div>
+                                {fileVideo && fileVideo.length > 0 ? (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                    <Check className="w-8 h-8 mb-2 text-green-500" />
+                                    <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileVideo[0].name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                                  </div>
+                                ) : (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <Video className="w-8 h-8 mb-2 text-muted-foreground" />
+                                    <p className="text-sm text-muted-foreground">Click to upload</p>
+                                  </div>
+                                )}
                                 <input 
                                   type="file" 
                                   className="hidden" 

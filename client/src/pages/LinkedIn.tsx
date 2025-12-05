@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { createApiClient } from "@/lib/api";
 import { useLogger } from "@/lib/logger";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Copy, Image as ImageIcon, Video, FileText, Layers, Linkedin } from "lucide-react";
+import { Loader2, Copy, Image as ImageIcon, Video, FileText, Layers, Linkedin, Check } from "lucide-react";
 
 const commonSchema = {
   topic: z.string().min(1, "Topic is required"),
@@ -71,6 +71,11 @@ export default function LinkedInPage() {
     resolver: zodResolver(postCarouselSchema),
     defaultValues: { topic: "", image_urls: "", images: undefined },
   });
+
+  const fileImage = formImage.watch("image");
+  const fileVideo = formVideo.watch("video");
+  const fileArticle = formArticle.watch("image");
+  const fileCarousel = formCarousel.watch("images");
 
   const handlePost = async (endpoint: string, formData: FormData, type: string) => {
     setIsLoading(true);
@@ -159,7 +164,25 @@ export default function LinkedInPage() {
                   )} />
                   <div className="grid grid-cols-2 gap-4">
                     <FormField control={formImage.control} name="image" render={({ field: { onChange, value, ...field } }) => (
-                      <FormItem><FormLabel>Upload Image</FormLabel><FormControl><Input type="file" accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel>Upload Image</FormLabel><FormControl>
+                        <div className="flex items-center justify-center w-full">
+                          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                            {fileImage && fileImage.length > 0 ? (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                <Check className="w-8 h-8 mb-2 text-green-500" />
+                                <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileImage[0].name}</p>
+                                <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
+                                <p className="text-sm text-muted-foreground">Click to upload</p>
+                              </div>
+                            )}
+                            <input type="file" className="hidden" accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} />
+                          </label>
+                        </div>
+                      </FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={formImage.control} name="image_url" render={({ field }) => (
                       <FormItem><FormLabel>Or Image URL</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
@@ -184,7 +207,25 @@ export default function LinkedInPage() {
                   )} />
                    <div className="grid grid-cols-2 gap-4">
                     <FormField control={formVideo.control} name="video" render={({ field: { onChange, value, ...field } }) => (
-                      <FormItem><FormLabel>Upload Video</FormLabel><FormControl><Input type="file" accept="video/*" onChange={(e) => onChange(e.target.files)} {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel>Upload Video</FormLabel><FormControl>
+                        <div className="flex items-center justify-center w-full">
+                          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                            {fileVideo && fileVideo.length > 0 ? (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                <Check className="w-8 h-8 mb-2 text-green-500" />
+                                <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileVideo[0].name}</p>
+                                <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <Video className="w-8 h-8 mb-2 text-muted-foreground" />
+                                <p className="text-sm text-muted-foreground">Click to upload</p>
+                              </div>
+                            )}
+                            <input type="file" className="hidden" accept="video/*" onChange={(e) => onChange(e.target.files)} {...field} />
+                          </label>
+                        </div>
+                      </FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={formVideo.control} name="video_url" render={({ field }) => (
                       <FormItem><FormLabel>Or Video URL</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
@@ -209,7 +250,25 @@ export default function LinkedInPage() {
                   )} />
                    <div className="grid grid-cols-2 gap-4">
                     <FormField control={formArticle.control} name="image" render={({ field: { onChange, value, ...field } }) => (
-                      <FormItem><FormLabel>Header Image (Optional)</FormLabel><FormControl><Input type="file" accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel>Header Image (Optional)</FormLabel><FormControl>
+                        <div className="flex items-center justify-center w-full">
+                          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                            {fileArticle && fileArticle.length > 0 ? (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                <Check className="w-8 h-8 mb-2 text-green-500" />
+                                <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileArticle[0].name}</p>
+                                <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
+                                <p className="text-sm text-muted-foreground">Click to upload</p>
+                              </div>
+                            )}
+                            <input type="file" className="hidden" accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} />
+                          </label>
+                        </div>
+                      </FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={formArticle.control} name="image_url" render={({ field }) => (
                       <FormItem><FormLabel>Or Image URL</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
@@ -234,7 +293,25 @@ export default function LinkedInPage() {
                   )} />
                    <div className="grid grid-cols-2 gap-4">
                     <FormField control={formCarousel.control} name="images" render={({ field: { onChange, value, ...field } }) => (
-                      <FormItem><FormLabel>Upload Images</FormLabel><FormControl><Input type="file" multiple accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} /></FormControl><FormMessage /></FormItem>
+                      <FormItem><FormLabel>Upload Images</FormLabel><FormControl>
+                        <div className="flex items-center justify-center w-full">
+                          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
+                            {fileCarousel && fileCarousel.length > 0 ? (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                <Check className="w-8 h-8 mb-2 text-green-500" />
+                                <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileCarousel.length} files selected</p>
+                                <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <Layers className="w-8 h-8 mb-2 text-muted-foreground" />
+                                <p className="text-sm text-muted-foreground">Click to upload</p>
+                              </div>
+                            )}
+                            <input type="file" multiple className="hidden" accept="image/*" onChange={(e) => onChange(e.target.files)} {...field} />
+                          </label>
+                        </div>
+                      </FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={formCarousel.control} name="image_urls" render={({ field }) => (
                       <FormItem><FormLabel>Or Image URLs (comma separated)</FormLabel><FormControl><Input placeholder="url1, url2, ..." {...field} /></FormControl><FormMessage /></FormItem>

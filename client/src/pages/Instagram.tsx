@@ -47,6 +47,9 @@ export default function InstagramPage() {
     defaultValues: { user_text: "", video_url: "" },
   });
 
+  const fileImage = formImage.watch("file");
+  const fileVideo = formVideo.watch("file");
+
   const onSubmitImage = async (values: z.infer<typeof postImageSchema>) => {
     setIsLoading(true);
     setResponse(null);
@@ -150,10 +153,18 @@ export default function InstagramPage() {
                           <FormControl>
                             <div className="flex items-center justify-center w-full">
                               <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                  <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
-                                  <p className="text-sm text-muted-foreground">Click to upload</p>
-                                </div>
+                                {fileImage && fileImage.length > 0 ? (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                    <Check className="w-8 h-8 mb-2 text-green-500" />
+                                    <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileImage[0].name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                                  </div>
+                                ) : (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <ImageIcon className="w-8 h-8 mb-2 text-muted-foreground" />
+                                    <p className="text-sm text-muted-foreground">Click to upload</p>
+                                  </div>
+                                )}
                                 <input 
                                   type="file" 
                                   className="hidden" 
@@ -227,10 +238,18 @@ export default function InstagramPage() {
                           <FormControl>
                             <div className="flex items-center justify-center w-full">
                               <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-muted/50 transition-colors">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                  <Video className="w-8 h-8 mb-2 text-muted-foreground" />
-                                  <p className="text-sm text-muted-foreground">Click to upload</p>
-                                </div>
+                                {fileVideo && fileVideo.length > 0 ? (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                    <Check className="w-8 h-8 mb-2 text-green-500" />
+                                    <p className="text-sm text-green-600 font-medium truncate max-w-full">{fileVideo[0].name}</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Click to change</p>
+                                  </div>
+                                ) : (
+                                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <Video className="w-8 h-8 mb-2 text-muted-foreground" />
+                                    <p className="text-sm text-muted-foreground">Click to upload</p>
+                                  </div>
+                                )}
                                 <input 
                                   type="file" 
                                   className="hidden" 
