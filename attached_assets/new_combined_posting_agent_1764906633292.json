@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Unified Social Poster API",
+    "_postman_id": "c9e1ef21-9a22-44ce-a8fb-21f0419178d9",
+    "description": "Postman collection for Instagram, Facebook, LinkedIn unified posting API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Instagram",
+      "item": [
+        {
+          "name": "Instagram - Post Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "user_text",
+                  "value": "Beautiful day!",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "image_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/instagram/post-image",
+              "host": ["{{base_url}}"],
+              "path": ["instagram", "post-image"]
+            }
+          }
+        },
+        {
+          "name": "Instagram - Post Video",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "user_text",
+                  "value": "New promotional reel!",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "video_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/instagram/post-video",
+              "host": ["{{base_url}}"],
+              "path": ["instagram", "post-video"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Facebook",
+      "item": [
+        {
+          "name": "Facebook - Post Text",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "minimal_input",
+                  "value": "Our new service update is live!",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/facebook/post/text",
+              "host": ["{{base_url}}"],
+              "path": ["facebook", "post", "text"]
+            }
+          }
+        },
+        {
+          "name": "Facebook - Post Image",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "minimal_input",
+                  "value": "Exciting announcement!",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/facebook/post/image",
+              "host": ["{{base_url}}"],
+              "path": ["facebook", "post", "image"]
+            }
+          }
+        },
+        {
+          "name": "Facebook - Post Video",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "minimal_input",
+                  "value": "Our new video update!",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/facebook/post/video",
+              "host": ["{{base_url}}"],
+              "path": ["facebook", "post", "video"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "LinkedIn",
+      "item": [
+        {
+          "name": "LinkedIn - Post Image",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "topic",
+                  "value": "AI in business strategy",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "image_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/linkedin/post-image",
+              "host": ["{{base_url}}"],
+              "path": ["linkedin", "post-image"]
+            }
+          }
+        },
+        {
+          "name": "LinkedIn - Post Video",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "topic",
+                  "value": "Future of work",
+                  "type": "text"
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "video_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/linkedin/post-video",
+              "host": ["{{base_url}}"],
+              "path": ["linkedin", "post-video"]
+            }
+          }
+        },
+        {
+          "name": "LinkedIn - Post Article",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "topic",
+                  "value": "Deep dive on digital transformation",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "image_url",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/linkedin/post-article",
+              "host": ["{{base_url}}"],
+              "path": ["linkedin", "post-article"]
+            }
+          }
+        },
+        {
+          "name": "LinkedIn - Post Carousel",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "topic",
+                  "value": "Top business insights",
+                  "type": "text"
+                },
+                {
+                  "key": "images",
+                  "type": "file",
+                  "src": [],
+                  "description": "Upload multiple images",
+                  "disabled": false
+                },
+                {
+                  "key": "image_urls",
+                  "value": "",
+                  "type": "text",
+                  "description": "Comma-separated list of URLs"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/linkedin/post-carousel",
+              "host": ["{{base_url}}"],
+              "path": ["linkedin", "post-carousel"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}

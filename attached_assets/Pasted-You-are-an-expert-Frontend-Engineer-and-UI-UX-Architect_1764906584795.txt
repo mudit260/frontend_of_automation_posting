@@ -1,0 +1,191 @@
+You are an expert Frontend Engineer and UI/UX Architect.
+Your task is to generate a complete, production-ready frontend for the Unified Social Media Automation Dashboard that integrates with the following FastAPI backend routes:
+
+Instagram
+
+POST /instagram/post-image
+
+POST /instagram/post-video
+
+Facebook
+
+POST /facebook/post/text
+
+POST /facebook/post/image
+
+POST /facebook/post/video
+
+LinkedIn
+
+POST /linkedin/post-image
+
+POST /linkedin/post-video
+
+POST /linkedin/post-article
+
+POST /linkedin/post-carousel
+
+The backend fields are exactly:
+
+Instagram:
+
+user_text
+
+file (image/video)
+
+image_url
+
+video_url
+
+Facebook:
+
+minimal_input
+
+file
+
+LinkedIn:
+
+topic
+
+image
+
+video
+
+images (multiple)
+
+image_url
+
+image_urls
+
+video_url
+
+FRONTEND REQUIREMENTS
+Tech Stack
+
+Create the frontend using:
+
+React + Vite (preferred) OR Next.js (allowed)
+
+TailwindCSS for styling
+
+Axios for API calls
+
+Clean folder structure
+
+Reusable components
+
+UI/UX Requirements
+
+Create a modern dashboard with:
+
+Left Sidebar Navigation
+
+Dashboard (overview)
+
+Instagram Automation
+
+Facebook Automation
+
+LinkedIn Automation
+
+Logs (client-side only)
+
+Settings (API Base URL field)
+
+Main Area Panels
+
+Each platform gets its own dedicated panel with:
+
+Minimal input text fields
+
+File upload (image/video)
+
+OR URL fields
+
+“Post Now” buttons
+
+Loading spinners
+
+Success toast
+
+Error alerts
+
+Collapsible API response JSON
+
+Copy JSON button
+
+Platform UI Logic
+Instagram Panel
+Post Image:
+
+Fields: user_text, upload image OR enter image_url
+
+Button: Post Image
+
+Post Video:
+
+Fields: user_text, upload video OR enter video_url
+
+Button: Post Video
+
+Facebook Panel
+Post Text:
+
+Field: minimal_input
+
+Button: Post Text
+
+Post Image:
+
+Fields: minimal_input, file upload
+
+Button: Post Image
+
+Post Video:
+
+Fields: minimal_input, file upload
+
+Button: Post Video
+
+LinkedIn Panel
+
+Create 4 tabs or cards:
+
+LinkedIn Image Post:
+
+Fields: topic, upload image OR image_url
+
+Button: Publish Image Post
+
+LinkedIn Video Post:
+
+Fields: topic, upload video OR video_url
+
+Button: Publish Video Post
+
+LinkedIn Article:
+
+Fields: topic, optional image upload
+
+Button: Publish Article
+
+LinkedIn Carousel:
+
+Fields: topic, upload multiple images OR image_urls (comma separated)
+
+Button: Publish Carousel
+
+API Integration Rules
+
+Use Axios with multipart/form-data
+
+Dynamically use API base URL from settings
+Default: http://localhost:8000
+
+If file is uploaded → ignore URL fields
+
+If URL is provided without file → use URL
+
+If neither is provided → show validation error
+
+Handle success and error states cleanly
